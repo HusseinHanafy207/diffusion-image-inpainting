@@ -255,7 +255,9 @@ def verify_input_metric_agreement(
     max_abs = {}
     ok = True
     for col in INPUT_COLS:
-        diff = np.max(np.abs(candidate[col].to_numpy() - reference[col].to_numpy()))
-        max_abs[col] = float(diff)
+        diff = float(
+            np.max(np.abs(candidate[col].to_numpy() - reference[col].to_numpy()))
+        )
+        max_abs[col] = diff
         ok = ok and (diff <= atol)
-    return {"ok": ok, "max_abs": max_abs, "n": len(candidate)}
+    return {"ok": bool(ok), "max_abs": max_abs, "n": int(len(candidate))}

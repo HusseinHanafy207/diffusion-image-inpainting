@@ -203,7 +203,30 @@ def build_run_grid(
     return runs
 
 
+def _json_default(obj: Any) -> Any:
+    """Convert NumPy / Path values so json.dumps never fails on bool_/float64."""
+    if isinstance(obj, Path):
+        return str(obj)
+    # NumPy scalars / 0-d arrays expose .item()
+    item = getattr(obj, "item", None)
+    if callable(item):
+        try:
+            return item()
+        except Exception:  # noqa: BLE001
+            pass
+    tolist = getattr(obj, "tolist", None)
+    if callable(tolist):
+        try:
+            return tolist()
+        except Exception:  # noqa: BLE001
+            pass
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
+
+
 def dump_json(path: str | Path, obj: Any) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, sort_keys=True), encoding="utf-8")
+    path.write_text(
+        json.dumps(obj, indent=2, sort_keys=True, default=_json_default),
+        encoding="utf-8",
+    )

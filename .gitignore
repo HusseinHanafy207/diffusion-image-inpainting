@@ -15,9 +15,11 @@ downloads/
 eggs/
 .eggs/
 lib/
-# Keep Task 2 Python package (otherwise `lib/` above ignores it).
+# Keep Task 2 / Task 3 Python packages (otherwise `lib/` above ignores them).
 !rebuttal/task2_respaced/lib/
 !rebuttal/task2_respaced/lib/**
+!rebuttal/task3_checkpoint_robustness/lib/
+!rebuttal/task3_checkpoint_robustness/lib/**
 lib64/
 parts/
 sdist/

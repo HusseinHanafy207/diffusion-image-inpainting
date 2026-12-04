@@ -1,0 +1,7 @@
+{
+  "hf_repo_id": "HusseinHamouda/Diffusion-Inpainting-checkpoints",
+  "conditioned_checkpoint": "epoch_040_conditioned.pt",
+  "unconditional_checkpoint": "epoch_040_unconditioned.pt",
+  "task2_results_dir": "/kaggle/working/task2_respaced_results",
+  "notes": "Upload epoch-40 checkpoints to HF. Point task2_results_dir at the unzipped Task 2 zip."
+}
