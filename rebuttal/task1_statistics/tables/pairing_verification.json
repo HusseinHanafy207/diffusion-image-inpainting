@@ -1,0 +1,115 @@
+{
+  "n_images": 32,
+  "identity_columns_used": [
+    "psnr_input",
+    "ssim_input",
+    "psnr_hole_input"
+  ],
+  "limitations": [
+    "Per-image CSVs do not store CelebA validation indices.",
+    "Pairing is inferred from exact agreement of input metrics across runs.",
+    "This verifies same image+mask order, not the numeric index itself.",
+    "x_T pairing cannot be checked from CSVs; summaries report reseed_per_sample=true."
+  ],
+  "checks": [
+    {
+      "center_ratio": 0.4,
+      "model": "conditioned",
+      "r": 1,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "conditioned",
+      "r": 5,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "conditioned",
+      "r": 10,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "unconditional",
+      "r": 1,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "unconditional",
+      "r": 5,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "unconditional",
+      "r": 10,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.4,
+      "model": "cross_cr_sanity",
+      "r": null,
+      "identical_to_conditioned_r1": false,
+      "note": "Expected False: different masks for different cr."
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "conditioned",
+      "r": 1,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "conditioned",
+      "r": 5,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "conditioned",
+      "r": 10,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "unconditional",
+      "r": 1,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "unconditional",
+      "r": 5,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "unconditional",
+      "r": 10,
+      "identical_to_conditioned_r1": true,
+      "max_abs_diff_input_metrics": 0.0
+    },
+    {
+      "center_ratio": 0.5,
+      "model": "cross_cr_sanity",
+      "r": null,
+      "identical_to_conditioned_r1": false,
+      "note": "Expected False: different masks for different cr."
+    }
+  ],
+  "pairing_verified": true
+}

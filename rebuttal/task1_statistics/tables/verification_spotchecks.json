@@ -1,0 +1,19 @@
+{
+  "independent_verification": [
+    {
+      "check": "paper_cond_cr040_r10_psnr_delta",
+      "computed_delta": -2.7272898137078774,
+      "paper_approx": -2.73,
+      "abs_err_vs_paper_round": 0.002710186292122607,
+      "computed_p": 9.529506806527717e-07
+    },
+    {
+      "check": "match_paired_r_stats_cond_cr040_psnr",
+      "computed_delta": -2.7272898137078774,
+      "reference_delta": -2.7272898137078774,
+      "abs_err": 0.0,
+      "computed_p": 9.529506806527717e-07,
+      "reference_p": 9.529506806527718e-07
+    }
+  ]
+}

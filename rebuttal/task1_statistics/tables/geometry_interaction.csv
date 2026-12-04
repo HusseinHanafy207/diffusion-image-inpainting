@@ -1,0 +1,2 @@
+analysis,status,reason
+geometry_x_resampling_interaction,not_computed,"No brush-mask per-image CSV/JSON files were found under the repository (including Results/). The paper reports a brush null (ΔPSNR=+0.30 dB, p=0.51 at matched coverage), but the underlying per-image rows needed for a geometry×resampling interaction are not present in this checkout. Geometry interaction is therefore not computed."

@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy to a Kaggle Secret named CELEBA_GDRIVE_JSON (or fill only in a private notebook cell). Do NOT commit real Drive file IDs to git.",
+  "celeba_gdrive_files": {
+    "img_align_celeba.zip": "PASTE_FILE_ID",
+    "list_attr_celeba.txt": "PASTE_FILE_ID",
+    "list_eval_partition.txt": "PASTE_FILE_ID",
+    "identity_CelebA.txt": "PASTE_FILE_ID",
+    "list_bbox_celeba.txt": "PASTE_FILE_ID",
+    "list_landmarks_align_celeba.txt": "PASTE_FILE_ID"
+  },
+  "hf_repo_id": "HusseinHamouda/Diffusion-Inpainting-checkpoints",
+  "checkpoint_files": [
+    "epoch_030_conditioned.pt",
+    "epoch_030_unconditioned.pt"
+  ]
+}
