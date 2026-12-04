@@ -63,3 +63,43 @@ def test_verify_access_shape() -> None:
     info = sync.verify_access()
     assert info["user"] == "alice"
     assert info["siblings"] == 2
+
+
+def test_upload_folder_soft_fail(tmp_path: Path) -> None:
+    sync = object.__new__(HFSync)
+    sync.repo_id = "user/repo"
+    sync.token = "SECRET_TOKEN_VALUE"
+    sync.remote_prefix = "rebuttal/task2_respaced"
+    sync.max_retries = 2
+    sync.retry_backoff_s = 0.0
+
+    class Api:
+        def upload_folder(self, **kwargs):
+            raise RuntimeError("429 Too Many Requests SECRET_TOKEN_VALUE")
+
+    sync.api = Api()
+    folder = tmp_path / "run"
+    folder.mkdir()
+    (folder / "a.csv").write_text("x", encoding="utf-8")
+    out = sync.upload_folder(folder, "runs/run", raise_on_fail=False)
+    assert out is None
+
+
+def test_upload_files_one_commit(tmp_path: Path) -> None:
+    sync = object.__new__(HFSync)
+    sync.repo_id = "user/repo"
+    sync.token = "SECRET"
+    sync.remote_prefix = "rebuttal/task2_respaced"
+    sync.max_retries = 1
+    sync.retry_backoff_s = 0.0
+
+    class Api:
+        def create_commit(self, **kwargs):
+            assert len(kwargs["operations"]) == 2
+            return "ok"
+
+    sync.api = Api()
+    (tmp_path / "a.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "b.json").write_text("{}", encoding="utf-8")
+    out = sync.upload_files_one_commit(tmp_path, ["a.json", "b.json"])
+    assert out == "ok"

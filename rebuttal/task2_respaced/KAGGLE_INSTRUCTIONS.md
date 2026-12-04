@@ -62,12 +62,21 @@ orders the grid that way.
 - Per-image logs print PSNR / wall time / NFE.
 - Local progress: `/kaggle/working/rebuttal/task2_respaced/runs/<run_id>/progress.json`
 - HF remote tree: `rebuttal/task2_respaced/runs/...`
-- Sync cadence: every 5 images, after each config, and at the end.
+- Sync cadence: default every 32 samples (≈ once per config) via **folder
+  upload** (one Hub commit). Do **not** use `--sync-every 5` — that burned the
+  HF commit rate limit (128/hour) when older code committed per file.
+- If HF returns 429, eval continues locally; re-sync later when the limit resets.
 
-## 5. Resume after disconnect
+## 5. Resume after disconnect / HF 429
 1. Re-run setup + secrets + dataset (skip if still present).
-2. Re-run the eval cell with `--restore-from-hf` (default in the notebook).
-3. Completed samples are skipped; no overwrites of verified JSON rows.
+2. **Pull latest Task 2 code** (folder sync + soft-fail on HF errors).
+3. Re-run the eval cell with `--restore-from-hf` (and `--sync-every 32`).
+4. Completed samples under `/kaggle/working/.../runs/` are skipped.
+5. If the HF rate limit is still hot, omit `--hf-token` temporarily so GPU
+   work finishes; push once with a final folder sync after ~1 hour.
+
+**Security:** if a token ever appears in a Kaggle traceback, revoke it on
+Hugging Face and put a new value in the `HF_INPAINTING_TOKEN` secret.
 
 ## 6. Retrieve final results
 From the HF repo under `rebuttal/task2_respaced/`:

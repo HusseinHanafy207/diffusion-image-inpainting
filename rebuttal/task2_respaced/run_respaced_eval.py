@@ -13,7 +13,7 @@ Example (Kaggle):
     --hf-repo-id HusseinHamouda/Diffusion-Inpainting-checkpoints \\
     --hf-token \"$HF_TOKEN\" \\
     --restore-from-hf \\
-    --sync-every 5
+    --sync-every 32
 """
 
 from __future__ import annotations
@@ -92,7 +92,12 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--hf-repo-id", type=str, default="")
     p.add_argument("--hf-token", type=str, default="")
     p.add_argument("--hf-remote-prefix", type=str, default="rebuttal/task2_respaced")
-    p.add_argument("--sync-every", type=int, default=5)
+    p.add_argument(
+        "--sync-every",
+        type=int,
+        default=32,
+        help="Sync a run folder to HF after this many new samples (default 32=end of config).",
+    )
     p.add_argument("--restore-from-hf", action="store_true")
     p.add_argument("--smoke-only", action="store_true")
     p.add_argument("--benchmark-only", action="store_true")
@@ -126,30 +131,41 @@ def maybe_hf(args: argparse.Namespace) -> HFSync | None:
 
 
 def sync_run_files(hf: HFSync, out_dir: Path, store: RunStore) -> None:
+    """One Hub commit per run folder (avoids HF 128 commits/hour limit)."""
     root = task2_root_from_out_dir(out_dir)
-    for path in store.run_dir.rglob("*"):
-        if path.is_file() and not path.name.endswith(".tmp"):
-            hf.upload_file(path, path.relative_to(root))
+    rel = store.run_dir.relative_to(root)
+    hf.upload_folder(
+        store.run_dir,
+        rel,
+        raise_on_fail=False,  # never abort GPU eval because of HF sync
+    )
 
 
 def sync_manifests(hf: HFSync, out_dir: Path) -> None:
+    """Upload top-level manifest JSONs in one Hub commit (soft-fail)."""
     root = task2_root_from_out_dir(out_dir)
-    for name in (
+    names = (
         "experiment_manifest.json",
         "eval_indices.json",
         "hf_access.json",
         "benchmark_estimate.json",
-    ):
-        path = out_dir / name
-        if path.exists():
-            hf.upload_file(path, path.relative_to(root))
+    )
+    rels = [
+        (out_dir / name).relative_to(root)
+        for name in names
+        if (out_dir / name).exists()
+    ]
+    if rels:
+        hf.upload_files_one_commit(
+            root, rels, raise_on_fail=False, commit_message="Task2 manifests"
+        )
 
 
 def restore_from_hf(hf: HFSync, out_dir: Path) -> None:
     # Place files under repo-like root so remote
     # rebuttal/task2_respaced/... maps onto local out_dir parent tree.
     local_repo = repo_root_from_out_dir(out_dir)
-    hf.download_prefix(local_repo)
+    hf.download_prefix(local_repo, raise_on_fail=False)
 
 
 def validate_checkpoint(
